@@ -174,3 +174,8 @@ body:not(.phases-active) .cf-next-btn,body:not(.phases-active) .cf-prev-btn{disp
   body.phases-active.mobile-has-bar .cf-next-btn,body.phases-active.mobile-has-bar .cf-prev-btn{
     bottom:calc(126px + env(safe-area-inset-bottom))}
 }
+
+.cf-rehab-select{width:100%;text-align:left;font-family:inherit;color:var(--txt)}
+.cf-rehab-select .s{display:block}
+.cf-btn:disabled{opacity:.45;cursor:default}
+.cf-rehab-select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}

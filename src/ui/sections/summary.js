@@ -37,11 +37,11 @@ export function buildSummary() {
     items.forEach((it) => {
       list.appendChild(el('div', { class: 'summary-row' }, [
         el('span', { class: 'label' }, it.label),
-        el('span', { class: 'price' }, it.price === null ? 'Included' : `+S$${it.price}`),
+        el('span', { class: 'price' }, it.pending ? 'Pricing pending' : it.price === null ? 'Included' : `+S$${it.price}`),
       ]));
     });
     total.innerHTML = '';
-    total.appendChild(el('span', {}, 'Estimated total'));
+    total.appendChild(el('span', {}, items.some(it => it.pending) ? 'Estimated total (excludes rehab modules)' : 'Estimated total'));
     total.appendChild(el('span', {}, `S$${totalPrice(cfg).toLocaleString()}`));
   }
   render();

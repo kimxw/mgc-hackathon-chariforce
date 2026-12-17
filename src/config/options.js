@@ -19,6 +19,10 @@ export const CFG = {
     ['high', 'High back + headrest', 'Head and neck support for weaker trunk control.'],
     ['recline', 'Reclining', 'Gas-strut recline for pressure relief through the day.'],
   ],
+  rehab: [
+    ['handcycle', 'Hand-cycle attachment', 'Swing-away crank with twin rotating grips.'],
+    ['knee', 'Knee-extension leg rest', 'Hinged calf supports with an animated extension arc.'],
+  ],
   acc: [
     ['cup', 'Cup holder', 'Keeps a drink in reach without balancing it on the lap.'],
     ['umbrella', 'Umbrella mount', 'Sun and rain cover, hands free.'],

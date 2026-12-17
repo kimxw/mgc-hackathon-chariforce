@@ -1,3 +1,4 @@
+import { buildRehab } from './rehab.js';
 import { P } from './constants.js';
 import { box, cyl, torus, strut, at, clear } from './geo.js';
 import {
@@ -167,5 +168,6 @@ export function buildSeatParts() {
     seatParts.add(at(cyl(36, 190, matHub, 20), ix, ringY - 85, iz)); // canister sitting in the ring
   }
 
+  buildRehab(seatParts, W, D);
   pop(seatParts);
 }

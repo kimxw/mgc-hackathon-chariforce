@@ -10,17 +10,19 @@ const THREE = window.THREE;
 export const chair = new THREE.Group(); scene.add(chair);
 export const base = new THREE.Group(); chair.add(base);
 
+export const standardFootrests = new THREE.Group(); base.add(standardFootrests);
+
 [-1, 1].forEach((s) => {
   base.add(at(box(30, 32, 540, matFrame), s * 228, P.frameY, 70));            // side rail
   base.add(at(box(24, 150, 24, matFrame), s * 228, P.frameY - 88, P.castZ - 30)); // caster drop
   base.add(at(box(24, 190, 24, matFrame), s * 228, P.frameY - 62, P.wheelZ + 40)); // rear post
-  base.add(at(box(28, 210, 28, matFootplate), s * 142, 116, P.castZ + 92));   // footplate arm
+  standardFootrests.add(at(box(28, 210, 28, matFootplate), s * 142, 116, P.castZ + 92));   // footplate arm
   const fp = box(150, 16, 190, matFootplate); fp.rotation.x = -6 * D2R;
-  base.add(at(fp, s * 120, 20, P.castZ + 162));                              // footplate
+  standardFootrests.add(at(fp, s * 120, 20, P.castZ + 162));                              // footplate
   // footplate arm otherwise floats disconnected from the frame — brace it
   // back to the caster drop, the nearest existing frame member.
-  base.add(strut({ x: s * 228, y: 117, z: P.castZ - 30 }, { x: s * 142, y: 200, z: P.castZ + 92 }, matFrame, 12));
-  base.add(strut({ x: s * 228, y: 60, z: P.castZ - 30 }, { x: s * 142, y: 30, z: P.castZ + 92 }, matFrame, 12));
+  standardFootrests.add(strut({ x: s * 228, y: 117, z: P.castZ - 30 }, { x: s * 142, y: 200, z: P.castZ + 92 }, matFrame, 12));
+  standardFootrests.add(strut({ x: s * 228, y: 60, z: P.castZ - 30 }, { x: s * 142, y: 30, z: P.castZ + 92 }, matFrame, 12));
 });
 base.add(at(box(490, 30, 30, matFrame), 0, P.frameY, 190));
 base.add(at(box(490, 26, 26, matFrame), 0, P.frameY, -40));

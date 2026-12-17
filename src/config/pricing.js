@@ -11,7 +11,7 @@ const PRICE_TABLE = {
   wheel: { standard: 0, terrain: 80, powered: 950 },
   seat: { standard: 0, wide: 150, contour: 80 },
   back: { standard: 0, high: 85, recline: 180 },
-  acc: { cup: null, umbrella: 60, storage: 35, tray: null, ivpole: null },
+  acc: { cup: null, umbrella: 60, storage: 35, tray: null, ivpole: null, handcycle: null, knee: null },
 };
 
 export function priceOf(axis, id) {
@@ -33,9 +33,9 @@ export function priceLineItems(cfg) {
     if (!on) return;
     const labels = {
       cup: 'Cup holder', umbrella: 'Umbrella mount', storage: 'Rear storage bag', tray: 'Tray table',
-      ivpole: 'IV pole & oxygen holder',
+      ivpole: 'IV pole & oxygen holder', handcycle: 'Hand-cycle attachment', knee: 'Knee-extension leg rest',
     };
-    items.push({ label: labels[id], price: priceOf('acc', id) });
+    items.push({ label: labels[id], price: priceOf('acc', id), pending: id === 'handcycle' || id === 'knee' });
   });
   return items;
 }

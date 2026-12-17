@@ -1,3 +1,5 @@
+import { updateRehab } from './rehab.js';
+import { standardFootrests } from './chassis.js';
 import { MM, P, clamp } from './constants.js';
 import { store } from '../config/store.js';
 import { solve } from './solver.js';
@@ -78,6 +80,8 @@ export function apply() {
     contact.position.set((s.gap + w / 2) * MM, (s.bed + 3) * MM, 30 * MM);
   } else contact.visible = false;
 
+  updateRehab();
+  standardFootrests.visible = !s.cfg.acc.knee || s.phase === 1;
   readout(R);
   syncSteps(R);
   if (s.autoFit) fitView();

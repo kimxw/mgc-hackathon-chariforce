@@ -72,16 +72,10 @@ export const content = {
     ],
   },
 
-  // Phase 2 — 5 of Downloads' 6 pitched modules have real geometry in the
-  // engine (cup/umbrella/storage/tray/ivpole via config/options.js's `acc`
-  // list, built in engine/seat.js). Rehab arms do not — flagged as coming
-  // soon, not hidden, not faked as working.
+  // Rehab attachments have selectable geometry and movement previews.
   phase2: {
     eyebrow: 'Phase 2',
     h2: 'A wheelchair that grows with the patient.',
-    comingSoon: [
-      { name: 'Rehab & therapy arms', desc: 'Arm trainer and exercise pedals for in-chair rehab sessions.' },
-    ],
   },
 
   // Phase 3 — only the axes with real geometry in engine/wheels.js and

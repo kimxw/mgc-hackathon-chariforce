@@ -20,12 +20,17 @@ const state = {
   recA: 0,
   recTarget: 0,
 
+  rehab: {
+    handcycle: { time: 0 },
+    knee: { time: 0 },
+  },
+
   // configuration — shape unchanged from the old S.cfg
   cfg: {
     wheel: 'standard',
     seat: 'standard',
     back: 'standard',
-    acc: { cup: false, umbrella: false, storage: false, tray: false, ivpole: false },
+    acc: { cup: false, umbrella: false, storage: false, tray: false, ivpole: false, handcycle: false, knee: false },
   },
 
   // camera — was module-level cTh/cPh/cR/panX/panY/autoFit. `autoFit` is a
